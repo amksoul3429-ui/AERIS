@@ -1,1 +1,11 @@
-import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';const c=await readFile(new URL('../src/companions.ts',import.meta.url),'utf8');const a=await readFile(new URL('../src/App.tsx',import.meta.url),'utf8');test('six companion IDs and shared storage contract exist',()=>{for(const id of['auren','kaien','lucan','zayden','renji','xavian'])assert.match(c,new RegExp("id:'"+id+"'"));assert.match(c,/aeris-asteria-companion-v1/)});test('companion sync supports storage and BroadcastChannel',()=>{assert.match(a,/aeris-asteria-sync/);assert.match(a,/BroadcastChannel/);assert.match(a,/storage/)});test('voice input and spoken replies are implemented',()=>{assert.match(a,/SpeechRecognition/);assert.match(a,/speechSynthesis/)});test('tasks, reminders, notes and browser actions are wired',()=>{assert.match(a,/addTask/);assert.match(a,/addReminder/);assert.match(a,/setNotes/);assert.match(a,/window.open/)});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const c=await readFile(new URL('../src/companions.ts',import.meta.url),'utf8');
+const a=await readFile(new URL('../src/App.tsx',import.meta.url),'utf8');
+test('six companion IDs and shared storage contract exist',()=>{for(const id of ['auren','kaien','lucan','zayden','renji','xavian'])assert.match(c,new RegExp("id:'"+id+"'"));assert.match(c,/aeris-asteria-companion-v1/)});
+test('companion sync supports storage and BroadcastChannel',()=>{assert.match(a,/aeris-asteria-sync/);assert.match(a,/BroadcastChannel/);assert.match(a,/storage/)});
+test('voice input and spoken replies are implemented',()=>{assert.match(a,/SpeechRecognition/);assert.match(a,/speechSynthesis/)});
+test('tasks, reminders, notes and browser actions are wired',()=>{assert.match(a,/addTask/);assert.match(a,/addReminder/);assert.match(a,/setNotes/);assert.match(a,/window.open/);assert.match(a,/page==='notes'/)});
+test('optional server-side AI endpoint sends companion context without client API keys',()=>{assert.match(a,/aeris-ai-endpoint/);assert.match(a,/companion:{id:companion.id/);assert.match(a,/response\.json\(\)/);assert.doesNotMatch(a,/sk-[A-Za-z0-9]{20,}/)});
+test('chat history is persisted locally and reminders are checked',()=>{assert.match(a,/aeris-messages/);assert.match(a,/aeris-reminder-fired/);assert.match(a,/setInterval/)});
