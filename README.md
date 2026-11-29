@@ -13,7 +13,7 @@ AERIS is an independent personal command assistant inspired by the cinematic pre
 - Companion selection synchronizes with ASTERIA on the same browser profile/origin.
 - Local persistence for tasks, reminders, notes, theme, assistant endpoint, and conversation history.
 - Reminder notifications when the app is open and browser notifications are permitted.
-- Local-first data export/import and reset controls.
+- Local-first browser storage and user-controlled local data reset.
 
 ## Run and verify
 ```bash

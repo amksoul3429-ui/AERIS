@@ -7,7 +7,7 @@ AERIS is an independent personal command assistant with a JARVIS-inspired comman
 - Local command router for time/date, tasks, reminders, notes, web search, and opening allowlisted common destinations.
 - Browser SpeechRecognition and SpeechSynthesis, gated by browser support and permissions.
 - Dedicated task/reminder and notes workspaces.
-- Local persistence and user-controlled JSON export/import.
+- Local persistence for user-owned browser data.
 - Optional server-side AI endpoint adapter. Endpoint receives the active companion profile and recent conversation context; provider credentials must remain server-side.
 - Shared companion identifier contract: `aeris-asteria-companion-v1`.
 
