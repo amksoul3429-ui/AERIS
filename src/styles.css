@@ -21,3 +21,14 @@
 .ai-setting small{display:block;font-size:9px;line-height:1.6;color:var(--muted)}
 .typing{opacity:.7;font-style:italic}
 @media(max-width:760px){.notes-grid{grid-template-columns:1fr}.note-actions .primary{min-width:120px}}
+
+/* Companion portraits replace placeholder initials with illustrated faces. */
+.portrait{isolation:isolate}
+.portrait-face{position:relative;z-index:1;width:112px;height:132px;object-fit:cover;filter:drop-shadow(0 9px 15px rgba(0,0,0,.2));border-radius:14px 14px 7px 7px}
+.portrait>strong{display:none!important}
+.mini-companion-face{width:39px;height:43px;flex:0 0 39px;border-radius:9px;object-fit:cover;overflow:hidden}
+.companions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.character{min-width:0}
+@media(max-width:900px){.companions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.companions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portrait{height:135px}.portrait-face{width:94px;height:112px}.char-info{padding:11px}.char-info h3{font-size:14px}.char-info p{font-size:9px;line-height:1.45}.char-info small{font-size:8px}}
+@media(max-width:360px){.companions{grid-template-columns:1fr}.portrait{height:160px}.portrait-face{width:112px;height:132px}}
